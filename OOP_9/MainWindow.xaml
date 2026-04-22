@@ -1,0 +1,63 @@
+﻿<Window x:Class="OOP_9.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OOP_9"
+        mc:Ignorable="d"
+        Title="Динамическое создание элементов" Height="450" Width="800"
+        MouseDown="Window_MouseDown"
+        Background="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Фоновый слой с логотипом -->
+        <Viewbox Grid.Row="0" Stretch="Uniform" Opacity="0.6">
+            <Canvas Width="200" Height="200">
+                <!-- Круг -->
+                <Ellipse Canvas.Left="0" Canvas.Top="0" Width="200" Height="200" 
+                         Stroke="Black" StrokeThickness="5" Fill="Transparent"/>
+
+                <!-- Диагональный крест (линия из левого верхнего в правый нижний угол) -->
+                <Line X1="0" Y1="0" X2="200" Y2="200" 
+                      Stroke="Black" StrokeThickness="5"/>
+
+                <!-- Диагональный крест (линия из правого верхнего в левый нижний угол) -->
+                <Line X1="200" Y1="0" X2="0" Y2="200" 
+                      Stroke="Black" StrokeThickness="5"/>
+
+                <!-- Буква K в левой четверти с градиентом -->
+                <TextBlock Canvas.Left="30" Canvas.Top="75" 
+                           FontSize="40" FontWeight="Bold">
+                    <TextBlock.Foreground>
+                        <RadialGradientBrush Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5" GradientOrigin="0.5,0.5">
+                            <GradientStop Color="#000000" Offset="0.0"/>
+                            <GradientStop Color="#FF0000" Offset="1.0"/>
+                        </RadialGradientBrush>
+                    </TextBlock.Foreground>
+                    K
+                </TextBlock>
+
+                <!-- Буква S в правой четверти с градиентом -->
+                <TextBlock Canvas.Left="140" Canvas.Top="75" 
+                           FontSize="40" FontWeight="Bold">
+                    <TextBlock.Foreground>
+                        <RadialGradientBrush Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5" GradientOrigin="0.5,0.5">
+                            <GradientStop Color="#FF0000" Offset="0.0"/>
+                            <GradientStop Color="#000000" Offset="1.0"/>
+                        </RadialGradientBrush>
+                    </TextBlock.Foreground>
+                    S
+                </TextBlock>
+            </Canvas>
+        </Viewbox>
+
+        <Canvas Grid.Row="0" x:Name="MainCanvas" Background="Transparent"/>
+
+        <TextBlock Grid.Row="1" Text="Щелкните в левой половине окна для создания кнопки, в правой - для создания поля ввода" 
+                   Margin="10" TextWrapping="Wrap" TextAlignment="Center" Background="White" Opacity="0.8"/>
+    </Grid>
+</Window>
